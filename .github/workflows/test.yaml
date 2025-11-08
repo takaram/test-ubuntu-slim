@@ -1,0 +1,38 @@
+name: Test workflow images
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '10 6 * * 0'
+
+jobs:
+  test-images:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - ubuntu-slim
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - name: OS version
+        run: cat /etc/os-release
+
+      - name: Kernel version
+        run: uname -a
+
+      - name: Environment variables
+        run: printenv
+
+      - name: PATH variable
+        run: echo $PATH | tr ':' $'\n'
+
+      - name: Tools
+        run: |
+          directories=(/usr/bin /usr/local/bin)
+          for dir in "${directories[@]}"; do
+            echo "## $dir"
+            ls -1 "$dir"
+            echo
+          done
