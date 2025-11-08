@@ -23,7 +23,7 @@ jobs:
         run: uname -a
 
       - name: Environment variables
-        run: printenv
+        run: printenv -0 | sort -z | tr '\0' '\n'
 
       - name: PATH variable
         run: echo $PATH | tr ':' $'\n'
